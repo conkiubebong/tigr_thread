@@ -4,11 +4,26 @@
   "summary": "Joinable native OS-thread handles with deterministic cleanup over Tigr memory primitives.",
   "domain": "concurrency-utils",
   "use_when": "Use it for CPU-bound or blocking native work that must run on a verified OS thread.",
-  "keywords": ["thread", "concurrency", "join", "native", "windows"],
-  "latest": "0.1.0",
-  "versions": {},
+  "keywords": [
+    "thread",
+    "concurrency",
+    "join",
+    "native",
+    "windows"
+  ],
+  "latest": "v0.1.0",
+  "versions": {
+    "v0.1.0": {
+      "url": "https://github.com/conkiubebong/tigr_thread/releases/download/v0.1.0/tigr_thread-v0.1.0.zip",
+      "sha256": "fcb37639060d98d011d1dc1877559f601f695538c3cef4612353b98b5a526be3",
+      "date": "2026-12-17",
+      "dependencies": {}
+    }
+  },
   "imports": [
     "tigr_thread"
   ],
-  "verified_targets": ["windows-x64"]
+  "verified_targets": [
+    "windows-x64"
+  ]
 }
