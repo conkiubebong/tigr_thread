@@ -1,1 +1,53 @@
-# tigr_thread: public re-exports for tigr_thread
+"""Joinable native OS-thread handles for Tigr programs.
+
+The entry is the integer returned by ``callback_address`` for a top-level
+``@callback("C")`` function with signature ``(int) -> int``. Every handle must
+be joined exactly once; the destructor is a final leak guard.
+"""
+
+import mem
+
+
+class Thread:
+    """One joinable native thread with deterministic handle ownership."""
+
+    handle: int
+    joined: bool
+
+    def __init__(self) -> None:
+        self.handle = 0
+        self.joined = False
+
+    def start(self, entry: int, arg: int) -> bool:
+        """Start the callback once; return false when already started."""
+        if self.handle != 0 or self.joined:
+            return False
+        self.handle = mem.thread_create(entry, arg)
+        return self.handle != 0
+
+    def join(self) -> bool:
+        """Wait for the thread and close its OS handle exactly once."""
+        if self.handle == 0:
+            return self.joined
+        mem.thread_join(self.handle)
+        self.handle = 0
+        self.joined = True
+        return True
+
+    def __del__(self) -> None:
+        # There is no detach primitive: joining is the only leak-free cleanup.
+        if self.handle != 0:
+            self.join()
+
+
+def spawn(entry: int, arg: int) -> Thread:
+    """Create and start a joinable thread, or raise if creation fails."""
+    result: Thread = Thread()
+    if not result.start(entry, arg):
+        raise RuntimeError("tigr_thread: thread creation failed")
+    return result
+
+
+def join(result: Thread) -> bool:
+    """Join a thread handle; safe to call repeatedly."""
+    return result.join()

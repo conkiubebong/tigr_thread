@@ -1,14 +1,14 @@
 {
   "name": "tigr_thread",
   "description": "Deterministic OS-thread handles over Tigr mem.thread_create/join; Windows x64 first.",
-  "summary": "",
-  "domain": "",
-  "use_when": "",
-  "keywords": [],
-  "latest": "",
+  "summary": "Joinable native OS-thread handles with deterministic cleanup over Tigr memory primitives.",
+  "domain": "concurrency-utils",
+  "use_when": "Use it for CPU-bound or blocking native work that must run on a verified OS thread.",
+  "keywords": ["thread", "concurrency", "join", "native", "windows"],
+  "latest": "0.1.0",
   "versions": {},
   "imports": [
     "tigr_thread"
   ],
-  "verified_targets": []
+  "verified_targets": ["windows-x64"]
 }
