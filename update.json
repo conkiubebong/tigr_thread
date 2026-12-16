@@ -1,0 +1,14 @@
+{
+  "name": "tigr_thread",
+  "description": "Deterministic OS-thread handles over Tigr mem.thread_create/join; Windows x64 first.",
+  "summary": "",
+  "domain": "",
+  "use_when": "",
+  "keywords": [],
+  "latest": "",
+  "versions": {},
+  "imports": [
+    "tigr_thread"
+  ],
+  "verified_targets": []
+}
