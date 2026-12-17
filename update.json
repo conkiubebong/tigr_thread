@@ -16,7 +16,7 @@
   "latest": "v0.2.0",
   "versions": {
     "v0.2.0": {
-      "url": "https://github.com/conkiubebong/tigr_thread/releases/download/v0.2.0/tigr_thread-v0.2.0.zip",
+      "url": "https://raw.githubusercontent.com/conkiubebong/tigr_thread/main/releases/tigr_thread-v0.2.0.zip",
       "sha256": "91d65b6e64a067c889d4d0279c3a61de27eb12cb45c5ff5b74b1bf77e11396ca",
       "date": "2026-12-18",
       "dependencies": {}
