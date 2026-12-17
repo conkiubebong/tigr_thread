@@ -1,0 +1,36 @@
+import mem
+import sys
+from tigr_thread.linux import spawn, join
+
+ROUNDS: int = 50000
+
+
+@callback("C")
+def add(block: int) -> int:
+    i: int = 0
+    while i < ROUNDS:
+        mem.atomic_add(block, 1)
+        i += 1
+    return 0
+
+
+def main() -> int:
+    block: int = mem.alloc(8)
+    mem.atomic_store(block, 0)
+    first = spawn(callback_address(add), block)
+    second = spawn(callback_address(add), block)
+    i: int = 0
+    while i < ROUNDS:
+        mem.atomic_add(block, 1)
+        i += 1
+    if not join(first) or not join(second):
+        return 1
+    value: int = int(mem.atomic_load(block))
+    mem.free(block)
+    del first
+    del second
+    print("tigr_thread linux count=" + str(value))
+    return 0 if value == 3 * ROUNDS else 1
+
+
+sys.exit(main())

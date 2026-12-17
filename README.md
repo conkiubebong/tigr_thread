@@ -25,8 +25,10 @@ join(thread)
 ```
 
 Every handle is joined explicitly; the destructor is a final leak guard. The
-verified target is Windows x64. Linux, macOS and Android support are not
-claimed until their native ABI and leak tests pass.
+verified targets are Windows x64 and Linux x64. On Linux import
+`tigr_thread.linux`; callbacks may share only raw memory accessed through
+`mem.atomic_*`. Managed lists, dictionaries and classes must not be shared
+between threads. macOS and Android remain unverified.
 
 ## Origin
 

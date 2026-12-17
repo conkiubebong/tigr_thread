@@ -1,5 +1,6 @@
 # Platforms
 
-`windows-x64` is verified. The implementation deliberately does not claim
-Linux, macOS or Android until those targets expose and test a compatible native
-thread ABI. Programs must not import this module on an unverified target.
+`windows-x64` and `linux-x64` are verified. Linux uses the glibc pthread ABI
+through `tigr_thread.linux`; callbacks may share only raw memory accessed
+through `mem.atomic_*`. Managed Tigr objects are not safe to mutate from a
+second thread. macOS and Android remain unverified.

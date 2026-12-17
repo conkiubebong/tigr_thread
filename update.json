@@ -1,7 +1,7 @@
 {
   "name": "tigr_thread",
-  "description": "Deterministic OS-thread handles over Tigr mem.thread_create/join; Windows x64 first.",
-  "summary": "Joinable native OS-thread handles with deterministic cleanup over Tigr memory primitives.",
+  "description": "Deterministic OS-thread handles over native Tigr backends; Windows and Linux x64.",
+  "summary": "Joinable native OS-thread handles with deterministic cleanup over Windows threads or Linux pthreads.",
   "domain": "concurrency-utils",
   "use_when": "Use it for CPU-bound or blocking native work that must run on a verified OS thread.",
   "keywords": [
@@ -9,10 +9,18 @@
     "concurrency",
     "join",
     "native",
-    "windows"
+    "windows",
+    "linux",
+    "pthread"
   ],
-  "latest": "v0.1.0",
+  "latest": "v0.2.0",
   "versions": {
+    "v0.2.0": {
+      "url": "https://github.com/conkiubebong/tigr_thread/releases/download/v0.2.0/tigr_thread-v0.2.0.zip",
+      "sha256": "91d65b6e64a067c889d4d0279c3a61de27eb12cb45c5ff5b74b1bf77e11396ca",
+      "date": "2026-12-18",
+      "dependencies": {}
+    },
     "v0.1.0": {
       "url": "https://github.com/conkiubebong/tigr_thread/releases/download/v0.1.0/tigr_thread-v0.1.0.zip",
       "sha256": "fcb37639060d98d011d1dc1877559f601f695538c3cef4612353b98b5a526be3",
@@ -24,6 +32,7 @@
     "tigr_thread"
   ],
   "verified_targets": [
-    "windows-x64"
+    "windows-x64",
+    "linux-x64"
   ]
 }

@@ -1,0 +1,65 @@
+"""Linux x86-64 joinable thread handles over glibc pthreads.
+
+Callbacks use the one-word x86-64 ABI. Shared state must be raw memory accessed
+through ``mem.atomic_*``; managed Tigr objects are not a cross-thread API.
+"""
+
+import mem
+
+
+@extern("C", dll="libc.so.6", name="pthread_create")
+def _pthread_create(thread_out: int, attr: int, entry: int, arg: int) -> int:
+    pass
+
+
+@extern("C", dll="libc.so.6", name="pthread_join")
+def _pthread_join(thread: int, retval: int) -> int:
+    pass
+
+
+class Thread:
+    slot: int
+    handle: int
+    joined: bool
+
+    def __init__(self) -> None:
+        self.slot = 0
+        self.handle = 0
+        self.joined = False
+
+    def start(self, entry: int, arg: int) -> bool:
+        if self.handle != 0 or self.joined:
+            return False
+        self.slot = mem.alloc(8)
+        rc: int = _pthread_create(self.slot, 0, entry, arg)
+        if rc != 0:
+            mem.free(self.slot)
+            self.slot = 0
+            return False
+        self.handle = mem.read_u64(self.slot)
+        return self.handle != 0
+
+    def join(self) -> bool:
+        if self.handle == 0:
+            return self.joined
+        rc: int = _pthread_join(self.handle, 0)
+        mem.free(self.slot)
+        self.slot = 0
+        self.handle = 0
+        self.joined = rc == 0
+        return self.joined
+
+    def __del__(self) -> None:
+        if self.handle != 0:
+            self.join()
+
+
+def spawn(entry: int, arg: int) -> Thread:
+    result: Thread = Thread()
+    if not result.start(entry, arg):
+        raise RuntimeError("tigr_thread: pthread_create failed")
+    return result
+
+
+def join(result: Thread) -> bool:
+    return result.join()
