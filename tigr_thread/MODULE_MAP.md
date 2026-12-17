@@ -6,7 +6,7 @@ Distribution `tigr_thread` exposes `import tigr_thread`.
 
 | Capability | Public API | Verified targets |
 | --- | --- | --- |
-| Native joinable thread | `Thread`, `spawn`, `join` | Windows x64 |
+| Native joinable thread | `Thread`, `spawn`, `join` | Windows x64, Linux x64 |
 
 ## Source ownership
 
@@ -16,4 +16,4 @@ The implementation is original Tigr glue over `mem.thread_create` and
 
 ## Dependencies
 
-- No import edges found.
+- `tigr_thread.linux` imports `mem` and uses glibc `pthread_create`/`pthread_join`.
