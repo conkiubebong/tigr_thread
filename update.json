@@ -13,8 +13,14 @@
     "linux",
     "pthread"
   ],
-  "latest": "v0.2.1",
+  "latest": "v0.3.0",
   "versions": {
+    "v0.3.0": {
+      "url": "https://github.com/conkiubebong/tigr_thread/releases/download/v0.3.0/tigr_thread-v0.3.0.zip",
+      "sha256": "a8d4e22c6498a03b514df5a33d1470895572f479a00145c60240e42a1ad0e2e2",
+      "date": "2026-12-29",
+      "dependencies": {}
+    },
     "v0.2.1": {
       "url": "https://github.com/conkiubebong/tigr_thread/releases/download/v0.2.1/tigr_thread-v0.2.1.zip",
       "sha256": "d5c1237c2c75513654472240e347ad8df80579d3289b82f34dd4a929e2735189",
