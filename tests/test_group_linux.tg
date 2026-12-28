@@ -1,0 +1,67 @@
+import mem
+import sys
+from tigr_thread.linux import ThreadGroup
+
+THREADS: int = 4
+ROUNDS: int = 10000
+CYCLES: int = 200
+
+
+@callback("C")
+def add_worker(block: int) -> int:
+    i: int = 0
+    while i < ROUNDS:
+        mem.atomic_add(block, 1)
+        i += 1
+    return 0
+
+
+@callback("C")
+def one_worker(block: int) -> int:
+    mem.atomic_add(block, 1)
+    return 0
+
+
+def start_many(group: ThreadGroup, entry: int, block: int) -> bool:
+    for i in range(THREADS):
+        if not group.start(entry, block):
+            return False
+    return len(group) == THREADS
+
+
+def drop_without_join(block: int) -> None:
+    group: ThreadGroup = ThreadGroup()
+    assert start_many(group, callback_address(one_worker), block)
+
+
+def main() -> int:
+    block: int = mem.alloc(8)
+    mem.atomic_store(block, 0)
+    group: ThreadGroup = ThreadGroup()
+    assert group.join_all() == 0
+    assert start_many(group, callback_address(add_worker), block)
+    assert group.join_all() == THREADS
+    assert len(group) == 0
+    assert int(mem.atomic_load(block)) == THREADS * ROUNDS
+    assert group.close() == 0
+
+    # One group reused over many start/join cycles.
+    mem.atomic_store(block, 0)
+    for cycle in range(CYCLES):
+        assert start_many(group, callback_address(one_worker), block)
+        assert group.close() == THREADS
+        assert len(group) == 0
+    assert int(mem.atomic_load(block)) == THREADS * CYCLES
+
+    # The destructor joins what the owner did not.
+    mem.atomic_store(block, 0)
+    for cycle in range(CYCLES):
+        drop_without_join(block)
+        assert int(mem.atomic_load(block)) == THREADS * (cycle + 1)
+
+    mem.free(block)
+    print("tigr_thread linux group passed")
+    return 0
+
+
+sys.exit(main())

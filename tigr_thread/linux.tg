@@ -53,6 +53,53 @@ class Thread:
         if self.handle != 0:
             self.join()
 
+class ThreadGroup:
+    """Threads that are started one at a time and joined together.
+
+    The group has no size limit. ``len()`` counts the threads not joined yet, and
+    the group can be used again after ``join_all``. Joining waits without a
+    timeout, and so does the destructor: a callback that never returns hangs it.
+    Stop such workers through shared raw memory before joining or dropping the group.
+    """
+
+    threads: list[Thread]
+
+    def __init__(self) -> None:
+        self.threads = []
+
+    def start(self, entry: int, arg: int) -> bool:
+        """Start one more thread; return false when the OS does not create it."""
+        thread: Thread = Thread()
+        if not thread.start(entry, arg):
+            return False
+        self.threads.append(thread)
+        return True
+
+    def join_all(self) -> int:
+        """Join every pending thread and return how many joins succeeded.
+
+        All handles are dropped, also one whose join failed: compare the result
+        with ``len()`` taken before the call to detect a failure.
+        """
+        count: int = 0
+        for i in range(len(self.threads)):
+            thread: Thread = self.threads[i]
+            if thread.join():
+                count += 1
+        self.threads = []
+        return count
+
+    def close(self) -> int:
+        """Same as ``join_all``; safe to call repeatedly."""
+        return self.join_all()
+
+    def __len__(self) -> int:
+        return len(self.threads)
+
+    def __del__(self) -> None:
+        self.close()
+
+
 
 def spawn(entry: int, arg: int) -> Thread:
     result: Thread = Thread()

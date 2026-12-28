@@ -7,6 +7,7 @@ Distribution `tigr_thread` exposes `import tigr_thread`.
 | Capability | Public API | Verified targets |
 | --- | --- | --- |
 | Native joinable thread | `Thread`, `spawn`, `join` | Windows x64, Linux x64 |
+| Join-all group over `Thread` | `ThreadGroup` | Windows x64, Linux x64 |
 
 ## Source ownership
 
