@@ -39,8 +39,7 @@ group.join_all()
 
 `len(group)` counts the threads not joined yet. The group has no size limit and
 can be reused. `join_all()` (or `close()`) returns how many joins succeeded. On
-Linux import it from `tigr_thread.linux`. `ThreadGroup` is on `main` and ships
-with the next release; v0.2.1 does not have it.
+Linux import it from `tigr_thread.linux`. `ThreadGroup` is new in v0.3.0.
 
 Joining has no timeout, and destructors join too: a callback that never returns
 hangs `join`, `join_all` and the drop of a `Thread` or `ThreadGroup`.
